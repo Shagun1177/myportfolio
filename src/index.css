@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-primary: #07050D;
+  --color-bg-secondary: #160D29;
+  --color-surface-elevated: #24103D;
+  --color-border-subtle: #2E1B4B;
+  --color-text-main: #F5F0FA;
+  --color-text-muted: #A69CAF;
+  --color-violet-accent: #7B2CFF;
+  --color-lavender-accent: #B58AFF;
+  --color-pink-primary: #FF168F;
+  --color-pink-light: #FF4EAE;
+}
+
+@layer base {
+  html {
+    background-color: #07050D;
+    color: #F5F0FA;
+    font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #07050D;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(123, 44, 255, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(255, 22, 143, 0.06), transparent 60%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(22, 13, 41, 0.72), rgba(7, 5, 13, 0.88));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(123, 44, 255, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(181, 138, 255, 0.06);
+}
+
+.glass-card-pink {
+  background: linear-gradient(145deg, rgba(36, 16, 61, 0.75), rgba(7, 5, 13, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 22, 143, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(123, 44, 255, 0.14);
+}
+
+.pink-glow-btn {
+  background: linear-gradient(135deg, #FF168F 0%, #7B2CFF 100%);
+  box-shadow: 0 0 24px rgba(255, 22, 143, 0.4), 0 4px 16px rgba(123, 44, 255, 0.3);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pink-glow-btn:hover {
+  background: linear-gradient(135deg, #FF4EAE 0%, #9D4EDD 100%);
+  box-shadow: 0 0 32px rgba(255, 22, 143, 0.6), 0 6px 22px rgba(123, 44, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+.pink-outline-btn {
+  background: rgba(22, 13, 41, 0.65);
+  border: 1px solid rgba(181, 138, 255, 0.4);
+  box-shadow: 0 0 16px rgba(123, 44, 255, 0.12);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pink-outline-btn:hover {
+  background: rgba(123, 44, 255, 0.16);
+  border-color: #FF168F;
+  box-shadow: 0 0 24px rgba(255, 22, 143, 0.28);
+  transform: translateY(-1px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07050D;
+}
+::-webkit-scrollbar-thumb {
+  background: #24103D;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7B2CFF;
+}
+
+
+/* Full-website gravitational particle layer */
+.global-gravity-field {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.78;
+  mix-blend-mode: screen;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .global-gravity-field {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-gravity-field {
+    display: none;
+  }
+}
