@@ -20,6 +20,12 @@ const toolGroups = [
     tools: ['Vite', 'Spline 3D', 'MotionSites'],
   },
 ];
+const workflowHighlights = [
+  { label: 'AI Exploration', icon: Sparkles },
+  { label: 'Creative Building', icon: WandSparkles },
+  { label: '3D Design', icon: Box },
+  { label: 'Smart Workflows', icon: Workflow },
+];
 
 export default function Tools() {
   return (
@@ -41,6 +47,21 @@ export default function Tools() {
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A99EAD]">
             Tools I’m familiar with for exploring ideas, building interfaces and creating digital experiences.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+  {workflowHighlights.map((item) => {
+    const Icon = item.icon;
+
+    return (
+      <div
+        key={item.label}
+        className="flex items-center gap-2 rounded-full border border-[#FF168F]/25 bg-[#FF168F]/5 px-4 py-2 text-sm text-[#D8C9DC]"
+      >
+        <Icon className="h-4 w-4 text-[#FF168F]" />
+        {item.label}
+      </div>
+    );
+  })}
+</div>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
